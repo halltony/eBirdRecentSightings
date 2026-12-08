@@ -383,7 +383,7 @@ def get_regions_config(yaml_file: str) -> dict:
     if isinstance(regions_config["ebird_regions"], str):
         regions_config["ebird_regions"] = [regions_config["ebird_regions"]]
 
-    if not config["ebird_regions"]:
+    if not regions_config["ebird_regions"]:
         raise ValueError(f"'ebird_regions' in {yaml_file} must contain at least one region")
 
     return regions_config
