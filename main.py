@@ -375,7 +375,7 @@ def get_regions_config(yaml_file: str) -> dict:
         regions_config = yaml.safe_load(file) 
 
     required = ("ebird_regions", "report_title", "report_subtitle", "report_duration")
-    missing = [key for key in required if key not in config]
+    missing = [key for key in required if key not in regions_config]
     if missing:
         raise KeyError(f"Missing keys in {yaml_file}: {', '.join(missing)}")
 
