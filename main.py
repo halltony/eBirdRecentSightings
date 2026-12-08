@@ -603,7 +603,7 @@ def main() -> None:
     print(f"  Output (all): {OUTPUT_FILE_ALL}")
 
     # Generate all obs report grouped by date
-    html = build_html(timestamp, obs, duration, group_by="date", all_page=True, report_title_region=regions_config["report_title"], 
+    html = build_html(timestamp, obs, duration, group_by="date", all_page=True, report_title_region=regions_config["report_title_region"], 
                       report_subtitle=regions_config["report_subtitle"])
     write_report(html, OUTPUT_FILE_ALL_DATE)
     print(f"  Output (all date): {OUTPUT_FILE_ALL_DATE}")
@@ -614,11 +614,11 @@ def main() -> None:
     obs_notable = filter_notable_obs(obs, species_config)
     
     html = build_html(timestamp, obs_notable, duration, full_stats=full_stats, group_by="species", 
-                      report_title_region=regions_config["report_title"], report_subtitle=regions_config["report_subtitle"])
+                      report_title_region=regions_config["report_title_region"], report_subtitle=regions_config["report_subtitle"])
     write_report(html, OUTPUT_FILE_NOTABLE)
     print(f"  Output (notable): {OUTPUT_FILE_NOTABLE}")
 
-    html = build_html(timestamp, obs_notable, duration, full_stats=full_stats, group_by="date", report_title_region=regions_config["report_title"], 
+    html = build_html(timestamp, obs_notable, duration, full_stats=full_stats, group_by="date", report_title_region=regions_config["report_title_region"], 
                       report_subtitle=regions_config["report_subtitle"])
     write_report(html, OUTPUT_FILE_NOTABLE_DATE)
     
