@@ -1,5 +1,4 @@
 speciesCode,howManyAtleast,howManyAtmost,present,howManyStr,obsId,subId,locName,obsDt,userDisplayName,exoticCategory,comments,mediaCounts,obsAux
-comsni,1,1,False,1,OBS5149301327,S414825515,"G77, Glasgow GB-Scotland 55.72333, -4.38422",2026-12-03 19:45,Gary Patrick,,,,
 tawowl1,1,1,False,1,OBS5155041648,S415203216,Dumbarton Shoreline (west of R. Leven),2026-12-04 00:00,Tristan ap Rheinallt,,H,,
 rocpig1,40,40,False,40,OBS5151266299,S414924406,Govanhill Park,2026-12-04 08:46,Will Kostick,N,,,
 cowpig1,2,2,False,2,OBS5151266303,S414924406,Govanhill Park,2026-12-04 08:46,Will Kostick,,,,
@@ -1056,3 +1055,17 @@ coatit2,1,1,False,1,OBS5165780302,S415898437,"24 Harnett Wynd, Glasgow GB-Scotla
 blutit,1,1,False,1,OBS5165780313,S415898437,"24 Harnett Wynd, Glasgow GB-Scotland 55.90299, -4.19608Lumloch Pond",2026-12-08 13:25,Donald Wilson,,,,
 eurrob1,4,4,False,4,OBS5165780309,S415898437,"24 Harnett Wynd, Glasgow GB-Scotland 55.90299, -4.19608Lumloch Pond",2026-12-08 13:25,Donald Wilson,,,,
 houspa,1,1,False,1,OBS5165780311,S415898437,"24 Harnett Wynd, Glasgow GB-Scotland 55.90299, -4.19608Lumloch Pond",2026-12-08 13:25,Donald Wilson,,,,
+commer,1,1,False,1,OBS5166770281,S415959289,"Tradeston Bridge , River Clyde",2026-12-08 11:00,Gary Patrick,,Drake,,
+rocpig1,4,4,False,4,OBS5166770279,S415959289,"Tradeston Bridge , River Clyde",2026-12-08 11:00,Gary Patrick,N,,,
+bkhgul,28,28,False,28,OBS5166770282,S415959289,"Tradeston Bridge , River Clyde",2026-12-08 11:00,Gary Patrick,,,,
+euhgul1,9,9,False,9,OBS5166770284,S415959289,"Tradeston Bridge , River Clyde",2026-12-08 11:00,Gary Patrick,,,,
+grecor,1,1,False,1,OBS5166770280,S415959289,"Tradeston Bridge , River Clyde",2026-12-08 11:00,Gary Patrick,,,,
+eurmag1,2,2,False,2,OBS5166770283,S415959289,"Tradeston Bridge , River Clyde",2026-12-08 11:00,Gary Patrick,,,,
+carcro1,1,1,False,1,OBS5166770285,S415959289,"Tradeston Bridge , River Clyde",2026-12-08 11:00,Gary Patrick,,,,
+eurmag1,2,2,False,2,OBS5165928664,S415910831,Elderslie golf course,2026-12-08 14:20,Ken Ramsay,,,,
+carcro1,1,1,False,1,OBS5165928665,S415910831,Elderslie golf course,2026-12-08 14:20,Ken Ramsay,,,,
+eurnut2,1,1,False,1,OBS5165928667,S415910831,Elderslie golf course,2026-12-08 14:20,Ken Ramsay,,,,
+redwin,1,1,False,1,OBS5165928663,S415910831,Elderslie golf course,2026-12-08 14:20,Ken Ramsay,,,,
+eurbla,2,2,False,2,OBS5165928666,S415910831,Elderslie golf course,2026-12-08 14:20,Ken Ramsay,,,,
+rorpar,1,999999999,True,X,OBS5166754747,S415959315,"Eastwood Health and Care Centre, Glasgow GB-Scotland (55.7943,-4.2872)",2026-12-08 16:06,Gary Patrick,N,Calls heard. Unmistakable.,,
+eurjac,15,15,False,15,OBS5166754746,S415959315,"Eastwood Health and Care Centre, Glasgow GB-Scotland (55.7943,-4.2872)",2026-12-08 16:06,Gary Patrick,,,,"[{'fieldName': 'breeding_code', 'entryMethodCode': 'api_breeding', 'auxCode': 'FO', 'value': 'FO'}]"
