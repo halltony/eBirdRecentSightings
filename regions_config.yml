@@ -1,0 +1,15 @@
+#  ---- Region Configuration ----
+# This file contains the configuration for a specific region.
+# 
+# Add the eBird region(s) string to be used for the API calls - e.g. "GB-SCT-CLD"
+# Add the Region Name string to be used in report headings and titles - e.g. "Clyde"
+# Add the Region Description string to be used in report headings and titles - e.g. "Argyll & Bute(part), East Renfrewshire, Glasgow, North Lanarkshire, South Lanarkshire, Stirlingshire(part), West Dumbartonshire"
+#
+# ---------------------------------------------------------------------------------------------------------
+
+# Settings for the report generator
+ebird_regions: 
+  - GB-SCT-CLD                      # passed to the API call
+report_title_region: "Clyde"                    # main heading on the page
+report_subtitle: "Argyll & Bute(part), East Renfrewshire, Glasgow, North Lanarkshire, South Lanarkshire, Stirlingshire(part), West Dumbartonshire"  # subheading on the page
+report_duration: 5

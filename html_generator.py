@@ -207,6 +207,8 @@ def build_html(
     timestamp: str,
     obs_df: pd.DataFrame,
     duration: float,
+    report_title_region: str,
+    report_subtitle: str,
     full_stats: dict = None,
     group_by: str = "species",   # "species" | "date"
     all_page: bool = False,
@@ -229,6 +231,10 @@ def build_html(
         "species" (default) – one block per species, observations listed under each.
         "date"              – one block per date (most recent first), observations
                              sorted by taxon order within each date.
+    report_title_region : str
+        The title of the region the report covers.
+    report_subtitle : str
+        The subtitle for the report, the sub-regions included in the region.
 
     Return html string that can be written to file.
     """
@@ -333,6 +339,8 @@ def build_html(
             )
 
     accessed_date = datetime.date.today().strftime("%B %d, %Y")
+    report_title_region = html.escape(report_title_region)
+    report_subtitle = html.escape(report_subtitle)
     return f"""<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -347,7 +355,7 @@ def build_html(
     </script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Clyde Bird Report</title>
+    <title>{report_title_region} eBird Recent Sightings Report</title>
     <style>
         body {{
             -webkit-text-size-adjust: 100%;
@@ -584,8 +592,8 @@ def build_html(
 </head>
 <body>
     <header>
-        <h1>Clyde recent bird sightings</h1>
-        <p>Argyll & Bute(part), East Renfrewshire, Glasgow, North Lanarkshire, South Lanarkshire, Stirlingshire(part), West Dumbartonshire</p>
+        <h1>{report_title_region} eBird Recent Sightings Report</h1>
+        <p>{report_subtitle}</p>
     </header>
     <div class="card">
         <h2>Report Summary</h2>

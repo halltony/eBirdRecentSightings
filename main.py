@@ -6,6 +6,7 @@ Intended to be run on a schedule via GitHub Actions.
 """
 
 # ── Standard library imports ───────────────────────────────────────────────
+from logging import config
 import os
 import pandas as pd
 import re
@@ -33,10 +34,9 @@ TIMEZONE = "Europe/London"
 EBIRD_API_KEY_NAME = "EBIRD_API_KEY"
 EBIRD_API_KEY = os.environ.get(EBIRD_API_KEY_NAME)
 HEADERS = {'X-eBirdApiToken': EBIRD_API_KEY}
-REGIONS = ['GB-SCT-CLD']
-DAYS_TO_SHOW = 5
-CONFIG_YAML_FILE_NAME = "species_config.yml"
+SPECIES_CONFIG_YAML_FILE_NAME = "species_config.yml"
 TAXON_FILE_NAME = "ebird_taxon.csv"
+REGION_CONFIG_YAML_FILE_NAME = "regions_config.yml"
 
 # ── Functions ─────────────────────────────────────────────────────────────
 
@@ -302,11 +302,11 @@ def update_monthly_counts(daily_counts: pd.DataFrame, monthly_file: str) -> None
     monthly_df.to_csv(monthly_file, index=True)
     print(f"  Monthly counts updated: {updated_cells} cell(s) refreshed.")
 
-def get_recent_checklists():
+def get_recent_checklists(ebird_regions: list[str], report_duration: int): 
     """ Query eBird API to get list of recent checklists """
-    dates = get_last_n_days(DAYS_TO_SHOW + 1) 
+    dates = get_last_n_days(report_duration + 1) 
     checklist_list = []
-    for region in REGIONS:
+    for region in ebird_regions:
         for date in dates:
             time.sleep(2) # introduce wait because of frequent 'too many requests' errors
             url = f'https://api.ebird.org/v2/product/lists/{region}/{date}?maxResults=200'
@@ -330,7 +330,7 @@ def get_recent_checklists():
     df['isoObsDate'] = pd.to_datetime(df['isoObsDate'], utc=True)
 
     # Remove checklists older than 5 days (UTC)
-    cutoff_time = pd.Timestamp.now(tz='UTC') - pd.Timedelta(days=DAYS_TO_SHOW)
+    cutoff_time = pd.Timestamp.now(tz='UTC') - pd.Timedelta(days=report_duration)
     df = df[df['isoObsDate'] >= cutoff_time]
 
     if df.empty:
@@ -368,6 +368,25 @@ def compute_stats(obs: pd.DataFrame) -> dict:
         "num_checklists": obs["subId"].nunique(),
         "num_birders": obs["userDisplayName"].nunique(),
     }
+
+def get_regions_config(yaml_file: str) -> dict:
+    """Load the YAML config and check the required keys are present."""
+    with open(yaml_file, 'r', encoding='utf-8') as file:
+        regions_config = yaml.safe_load(file) 
+
+    required = ("ebird_regions", "report_title", "report_subtitle", "report_duration")
+    missing = [key for key in required if key not in config]
+    if missing:
+        raise KeyError(f"Missing keys in {yaml_file}: {', '.join(missing)}")
+
+    # Accept a single string as well as a list
+    if isinstance(regions_config["ebird_regions"], str):
+        regions_config["ebird_regions"] = [regions_config["ebird_regions"]]
+
+    if not config["ebirds_regions"]:
+        raise ValueError(f"'ebird_regions' in {yaml_file} must contain at least one region")
+
+    return regions_config
 
 
 def get_species_config(yaml_file: str) -> dict:
@@ -551,10 +570,11 @@ def main() -> None:
     timestamp = get_timestamp()
     print(f"  Timestamp : {timestamp}")
 
-    species_config = get_species_config(CONFIG_YAML_FILE_NAME)
+    regions_config = get_regions_config(REGION_CONFIG_YAML_FILE_NAME)
+    species_config = get_species_config(SPECIES_CONFIG_YAML_FILE_NAME)
     taxon = get_taxon_config(TAXON_FILE_NAME)
 
-    checklists = get_recent_checklists()
+    checklists = get_recent_checklists(regions_config["ebird_regions"], regions_config.get("report_duration"))
 
     # Load cache, fetch only new checklists, save updated cache
     cached_obs = load_cached_obs(OBS_CACHE_FILE)
@@ -577,12 +597,14 @@ def main() -> None:
     print(f"  Checklists fetched in: {duration:.2f} seconds")
 
     # Generate all obs report sorted by species
-    html = build_html(timestamp, obs, duration, all_page=True)
+    html = build_html(timestamp, obs, duration, all_page=True, report_title_region=regions_config["report_title"], 
+                      report_subtitle=regions_config["report_subtitle"])
     write_report(html, OUTPUT_FILE_ALL)
     print(f"  Output (all): {OUTPUT_FILE_ALL}")
 
     # Generate all obs report grouped by date
-    html = build_html(timestamp, obs, duration, group_by="date", all_page=True)
+    html = build_html(timestamp, obs, duration, group_by="date", all_page=True, report_title_region=regions_config["report_title"], 
+                      report_subtitle=regions_config["report_subtitle"])
     write_report(html, OUTPUT_FILE_ALL_DATE)
     print(f"  Output (all date): {OUTPUT_FILE_ALL_DATE}")
     
@@ -591,11 +613,13 @@ def main() -> None:
     # Filter only for notable records
     obs_notable = filter_notable_obs(obs, species_config)
     
-    html = build_html(timestamp, obs_notable, duration, full_stats=full_stats, group_by="species")
+    html = build_html(timestamp, obs_notable, duration, full_stats=full_stats, group_by="species", 
+                      report_title_region=regions_config["report_title"], report_subtitle=regions_config["report_subtitle"])
     write_report(html, OUTPUT_FILE_NOTABLE)
     print(f"  Output (notable): {OUTPUT_FILE_NOTABLE}")
 
-    html = build_html(timestamp, obs_notable, duration, full_stats=full_stats, group_by="date")
+    html = build_html(timestamp, obs_notable, duration, full_stats=full_stats, group_by="date", report_title_region=regions_config["report_title"], 
+                      report_subtitle=regions_config["report_subtitle"])
     write_report(html, OUTPUT_FILE_NOTABLE_DATE)
     
     print("Report generation complete.")
