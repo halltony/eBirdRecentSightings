@@ -374,7 +374,7 @@ def get_regions_config(yaml_file: str) -> dict:
     with open(yaml_file, 'r', encoding='utf-8') as file:
         regions_config = yaml.safe_load(file) 
 
-    required = ("ebird_regions", "report_title", "report_subtitle", "report_duration")
+    required = ("ebird_regions", "report_title_region", "report_subtitle", "report_duration")
     missing = [key for key in required if key not in regions_config]
     if missing:
         raise KeyError(f"Missing keys in {yaml_file}: {', '.join(missing)}")
@@ -597,7 +597,7 @@ def main() -> None:
     print(f"  Checklists fetched in: {duration:.2f} seconds")
 
     # Generate all obs report sorted by species
-    html = build_html(timestamp, obs, duration, all_page=True, report_title_region=regions_config["report_title"], 
+    html = build_html(timestamp, obs, duration, all_page=True, report_title_region=regions_config["report_title_region"], 
                       report_subtitle=regions_config["report_subtitle"])
     write_report(html, OUTPUT_FILE_ALL)
     print(f"  Output (all): {OUTPUT_FILE_ALL}")
